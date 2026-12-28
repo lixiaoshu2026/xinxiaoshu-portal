@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>信小树独立保险工作室 · 示范家庭保单检视 · 私密查看</title>
+<style>
+:root {
+  --bg: #f2f8f5;
+  --surface: #ffffff;
+  --ink: #0f241d;
+  --muted: #557066;
+  --accent: #0e7c5f;
+  --accent-dark: #0a634b;
+  --accent-soft: #e4f4ed;
+  --border: #d7e8e0;
+  --danger: #b42318;
+  --danger-bg: #fef3f2;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: radial-gradient(circle at 18% 12%, #dff2ea 0%, #f3f9f6 48%, #eef6f2 100%);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+}
+.vault {
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface);
+  border: 1px solid rgba(14, 124, 95, 0.14);
+  border-radius: 22px;
+  padding: 28px 24px 24px;
+  box-shadow: 0 18px 46px rgba(13, 62, 46, 0.10), 0 2px 8px rgba(13, 62, 46, 0.05);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 20px;
+}
+.brand-name { font-size: 15px; font-weight: 700; color: var(--ink); }
+.brand-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  padding: 5px 11px;
+  border-radius: 99px;
+  margin-bottom: 12px;
+}
+.pill-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+h1 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+}
+.meta {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 20px;
+  line-height: 1.6;
+}
+.field-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 7px;
+}
+.input-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+input[type="password"], input[type="text"] {
+  width: 100%;
+  height: 48px;
+  padding: 0 64px 0 15px;
+  font-size: 17px;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+  background: #f8fbfa;
+  border: 1.5px solid var(--border);
+  border-radius: 13px;
+  outline: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+input:focus {
+  border-color: var(--accent);
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(14, 124, 95, 0.12);
+}
+.eye-btn {
+  position: absolute;
+  right: 7px;
+  height: 34px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 9px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.eye-btn:hover { background: var(--accent-soft); color: var(--accent-dark); }
+.hint {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 7px 0 0;
+}
+.err {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: var(--danger-bg);
+  border: 1px solid #fecdca;
+  color: var(--danger);
+  font-size: 13px;
+  line-height: 1.5;
+  display: none;
+}
+.err.show { display: block; }
+.submit-btn {
+  margin-top: 16px;
+  width: 100%;
+  height: 48px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+.submit-btn:hover { background: var(--accent-dark); }
+.submit-btn:active { transform: scale(0.99); }
+.submit-btn:disabled { opacity: 0.65; cursor: wait; }
+.privacy-box {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #e7f0ec;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.privacy-box strong { color: var(--accent-dark); }
+</style>
+</head>
+<body>
+<main class="vault" aria-label="私密保单检视口令验证">
+  <div class="brand">
+    <svg width="38" height="38" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <rect width="64" height="64" rx="16" fill="#0E7C5F"/>
+      <path d="M32 12L49 20V33.5C49 43.4 41.8 51 32 54.5C22.2 51 15 43.4 15 33.5V20L32 12Z" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round" fill="rgba(255,255,255,0.14)"/>
+      <path d="M32 21V43M32 28L25 35M32 32L39 25" stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div>
+      <div class="brand-name">信小树独立保险工作室</div>
+      <div class="brand-sub">专属家庭保单检视 · 私密浏览</div>
+    </div>
+  </div>
+
+  <div class="pill"><span class="pill-dot"></span>本地加密保护 · 仅持口令可看</div>
+  <h1>信小树独立保险工作室 · 示范家庭保单检视</h1>
+  <p class="meta">整理日期：2026-12-29<br>为保护家庭成员与保单隐私，本页正文已全程加密，请输入专属查看口令打开。</p>
+
+  <form id="unlock-form" autocomplete="off">
+    <label class="field-label" for="passcode">专属查看口令</label>
+    <div class="input-row">
+      <input id="passcode" type="password" inputmode="text" placeholder="请输入查看口令" autofocus required>
+      <button type="button" class="eye-btn" id="toggle-eye" aria-label="显示或隐藏口令">显示</button>
+    </div>
+    <p class="hint">示范查看口令：8888</p>
+    <div id="err-box" class="err" role="alert"></div>
+    <button type="submit" class="submit-btn" id="unlock-btn">解锁并查看完整检视报告</button>
+  </form>
+
+  <div class="privacy-box">
+    <strong>隐私说明：</strong>本文件不含任何明文保单信息；口令校验与解密均在您当前设备的浏览器本地完成，不会向外部服务器上传口令或家庭数据。
+  </div>
+</main>
+
+<script id="enc-payload" type="application/json">{"v":1,"iter":60000,"salt":"dd2W5V7H5pn+FVbhcKX3Ng==","iv":"es3CGYnu/oo4mjusAAAAAA==","mac":"BkqLR/EF/Wiqar68xZg6lc7y/y+HEPXBlxqOTyp7F8w=","ct":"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"}</script>
+<script>
+(() => {
+  'use strict';
+  const payload = JSON.parse(document.getElementById('enc-payload').textContent);
+
+  const b64ToBytes = s => {
+    const bin = atob(s);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  };
+  const ctEqual = (a, b) => {
+    if (a.length !== b.length) return false;
+    let d = 0;
+    for (let i = 0; i < a.length; i++) d |= a[i] ^ b[i];
+    return d === 0;
+  };
+
+  /* ---------- Compact verified pure-JS SHA-256 / HMAC / PBKDF2 / AES-256-CTR fallback ---------- */
+  const K256 = new Uint32Array([
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ]);
+  const H0 = new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+  const W64 = new Uint32Array(64);
+
+  function sha256Compress(st, blk, off) {
+    for (let i = 0; i < 16; i++) {
+      const j = off + (i << 2);
+      W64[i] = ((blk[j] << 24) | (blk[j+1] << 16) | (blk[j+2] << 8) | blk[j+3]) >>> 0;
+    }
+    for (let i = 16; i < 64; i++) {
+      const w15 = W64[i - 15], w2 = W64[i - 2];
+      const s0 = ((w15 >>> 7) | (w15 << 25)) ^ ((w15 >>> 18) | (w15 << 14)) ^ (w15 >>> 3);
+      const s1 = ((w2 >>> 17) | (w2 << 15)) ^ ((w2 >>> 19) | (w2 << 13)) ^ (w2 >>> 10);
+      W64[i] = (W64[i - 16] + s0 + W64[i - 7] + s1) >>> 0;
+    }
+    let a = st[0], b = st[1], c = st[2], d = st[3], e = st[4], f = st[5], g = st[6], h = st[7];
+    for (let i = 0; i < 64; i++) {
+      const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+      const ch = (e & f) ^ (~e & g);
+      const t1 = (h + S1 + ch + K256[i] + W64[i]) >>> 0;
+      const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const t2 = (S0 + maj) >>> 0;
+      h = g; g = f; f = e; e = (d + t1) >>> 0;
+      d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+    }
+    st[0] = (st[0] + a) >>> 0; st[1] = (st[1] + b) >>> 0; st[2] = (st[2] + c) >>> 0; st[3] = (st[3] + d) >>> 0;
+    st[4] = (st[4] + e) >>> 0; st[5] = (st[5] + f) >>> 0; st[6] = (st[6] + g) >>> 0; st[7] = (st[7] + h) >>> 0;
+  }
+
+  function sha256(bytes, initState, prefixLen) {
+    const st = new Uint32Array(initState || H0);
+    const len = bytes.length;
+    const totalBits = (len + (prefixLen || 0)) * 8;
+    let off = 0;
+    while (off + 64 <= len) { sha256Compress(st, bytes, off); off += 64; }
+    const rem = len - off;
+    const tail = new Uint8Array(rem < 56 ? 64 : 128);
+    tail.set(bytes.subarray(off), 0);
+    tail[rem] = 0x80;
+    const hi = Math.floor(totalBits / 4294967296);
+    const lo = totalBits >>> 0;
+    const end = tail.length;
+    tail[end - 8] = (hi >>> 24) & 255; tail[end - 7] = (hi >>> 16) & 255;
+    tail[end - 6] = (hi >>> 8) & 255;  tail[end - 5] = hi & 255;
+    tail[end - 4] = (lo >>> 24) & 255; tail[end - 3] = (lo >>> 16) & 255;
+    tail[end - 2] = (lo >>> 8) & 255;  tail[end - 1] = lo & 255;
+    for (let p = 0; p < tail.length; p += 64) sha256Compress(st, tail, p);
+    const out = new Uint8Array(32);
+    for (let i = 0; i < 8; i++) {
+      out[i*4] = (st[i] >>> 24) & 255; out[i*4+1] = (st[i] >>> 16) & 255;
+      out[i*4+2] = (st[i] >>> 8) & 255; out[i*4+3] = st[i] & 255;
+    }
+    return out;
+  }
+
+  function makeHmacCtx(key) {
+    const k = key.length > 64 ? sha256(key) : key;
+    const ipad = new Uint8Array(64), opad = new Uint8Array(64);
+    for (let i = 0; i < 64; i++) {
+      const b = i < k.length ? k[i] : 0;
+      ipad[i] = b ^ 0x36; opad[i] = b ^ 0x5c;
+    }
+    const iState = new Uint32Array(H0); sha256Compress(iState, ipad, 0);
+    const oState = new Uint32Array(H0); sha256Compress(oState, opad, 0);
+    return msg => sha256(sha256(msg, iState, 64), oState, 64);
+  }
+
+  function pbkdf2Js(passBytes, saltBytes, iterations, dkLen) {
+    const hmac = makeHmacCtx(passBytes);
+    const blocks = Math.ceil(dkLen / 32);
+    const out = new Uint8Array(blocks * 32);
+    const sBlk = new Uint8Array(saltBytes.length + 4);
+    sBlk.set(saltBytes, 0);
+    for (let b = 1; b <= blocks; b++) {
+      sBlk[saltBytes.length] = (b >>> 24) & 255;
+      sBlk[saltBytes.length + 1] = (b >>> 16) & 255;
+      sBlk[saltBytes.length + 2] = (b >>> 8) & 255;
+      sBlk[saltBytes.length + 3] = b & 255;
+      let u = hmac(sBlk);
+      const t = new Uint8Array(u);
+      for (let i = 1; i < iterations; i++) {
+        u = hmac(u);
+        for (let j = 0; j < 32; j++) t[j] ^= u[j];
+      }
+      out.set(t, (b - 1) * 32);
+    }
+    return out.subarray(0, dkLen);
+  }
+
+  // Standard FIPS-197 AES-256-CTR
+  const SBOX = new Uint8Array([
+    0x63,0x7c,0x77,0x7b,0xf2,0x6b,0x6f,0xc5,0x30,0x01,0x67,0x2b,0xfe,0xd7,0xab,0x76,
+    0xca,0x82,0xc9,0x7d,0xfa,0x59,0x47,0xf0,0xad,0xd4,0xa2,0xaf,0x9c,0xa4,0x72,0xc0,
+    0xb7,0xfd,0x93,0x26,0x36,0x3f,0xf7,0xcc,0x34,0xa5,0xe5,0xf1,0x71,0xd8,0x31,0x15,
+    0x04,0xc7,0x23,0xc3,0x18,0x96,0x05,0x9a,0x07,0x12,0x80,0xe2,0xeb,0x27,0xb2,0x75,
+    0x09,0x83,0x2c,0x1a,0x1b,0x6e,0x5a,0xa0,0x52,0x3b,0xd6,0xb3,0x29,0xe3,0x2f,0x84,
+    0x53,0xd1,0x00,0xed,0x20,0xfc,0xb1,0x5b,0x6a,0xcb,0xbe,0x39,0x4a,0x4c,0x58,0xcf,
+    0xd0,0xef,0xaa,0xfb,0x43,0x4d,0x33,0x85,0x45,0xf9,0x02,0x7f,0x50,0x3c,0x9f,0xa8,
+    0x51,0xa3,0x40,0x8f,0x92,0x9d,0x38,0xf5,0xbc,0xb6,0xda,0x21,0x10,0xff,0xf3,0xd2,
+    0xcd,0x0c,0x13,0xec,0x5f,0x97,0x44,0x17,0xc4,0xa7,0x7e,0x3d,0x64,0x5d,0x19,0x73,
+    0x60,0x81,0x4f,0xdc,0x22,0x2a,0x90,0x88,0x46,0xee,0xb8,0x14,0xde,0x5e,0x0b,0xdb,
+    0xe0,0x32,0x3a,0x0a,0x49,0x06,0x24,0x5c,0xc2,0xd3,0xac,0x62,0x91,0x95,0xe4,0x79,
+    0xe7,0xc8,0x37,0x6d,0x8d,0xd5,0x4e,0xa9,0x6c,0x56,0xf4,0xea,0x65,0x7a,0xae,0x08,
+    0xba,0x78,0x25,0x2e,0x1c,0xa6,0xb4,0xc6,0xe8,0xdd,0x74,0x1f,0x4b,0xbd,0x8b,0x8a,
+    0x70,0x3e,0xb5,0x66,0x48,0x03,0xf6,0x0e,0x61,0x35,0x57,0xb9,0x86,0xc1,0x1d,0x9e,
+    0xe1,0xf8,0x98,0x11,0x69,0xd9,0x8e,0x94,0x9b,0x1e,0x87,0xe9,0xce,0x55,0x28,0xdf,
+    0x8c,0xa1,0x89,0x0d,0xbf,0xe6,0x42,0x68,0x41,0x99,0x2d,0x0f,0xb0,0x54,0xbb,0x16
+  ]);
+  const RCON = [0x01,0x02,0x04,0x08,0x10,0x20,0x40];
+  const xtime = x => ((x << 1) ^ ((x & 0x80) ? 0x1b : 0)) & 0xff;
+
+  function aes256Expand(key) {
+    const rk = new Uint8Array(240);
+    rk.set(key, 0);
+    let rconIdx = 0;
+    for (let i = 32; i < 240; i += 4) {
+      let t0 = rk[i-4], t1 = rk[i-3], t2 = rk[i-2], t3 = rk[i-1];
+      if ((i & 31) === 0) {
+        const tmp = t0;
+        t0 = SBOX[t1] ^ RCON[rconIdx++]; t1 = SBOX[t2]; t2 = SBOX[t3]; t3 = SBOX[tmp];
+      } else if ((i & 31) === 16) {
+        t0 = SBOX[t0]; t1 = SBOX[t1]; t2 = SBOX[t2]; t3 = SBOX[t3];
+      }
+      rk[i] = rk[i-32] ^ t0; rk[i+1] = rk[i-31] ^ t1;
+      rk[i+2] = rk[i-30] ^ t2; rk[i+3] = rk[i-29] ^ t3;
+    }
+    return rk;
+  }
+
+  function aes256EncryptBlock(rk, inp, out) {
+    for (let i = 0; i < 16; i++) out[i] = inp[i] ^ rk[i];
+    for (let r = 1; r <= 14; r++) {
+      // SubBytes + ShiftRows
+      const s0 = SBOX[out[0]],  s1 = SBOX[out[5]],  s2 = SBOX[out[10]], s3 = SBOX[out[15]];
+      const s4 = SBOX[out[4]],  s5 = SBOX[out[9]],  s6 = SBOX[out[14]], s7 = SBOX[out[3]];
+      const s8 = SBOX[out[8]],  s9 = SBOX[out[13]], s10 = SBOX[out[2]], s11 = SBOX[out[7]];
+      const s12 = SBOX[out[12]], s13 = SBOX[out[1]], s14 = SBOX[out[6]], s15 = SBOX[out[11]];
+      const ro = r * 16;
+      if (r < 14) {
+        const cols = [[s0,s1,s2,s3],[s4,s5,s6,s7],[s8,s9,s10,s11],[s12,s13,s14,s15]];
+        for (let c = 0; c < 4; c++) {
+          const [a0, a1, a2, a3] = cols[c];
+          const t = a0 ^ a1 ^ a2 ^ a3;
+          const b = c * 4;
+          out[b]   = a0 ^ t ^ xtime(a0 ^ a1) ^ rk[ro + b];
+          out[b+1] = a1 ^ t ^ xtime(a1 ^ a2) ^ rk[ro + b + 1];
+          out[b+2] = a2 ^ t ^ xtime(a2 ^ a3) ^ rk[ro + b + 2];
+          out[b+3] = a3 ^ t ^ xtime(a3 ^ a0) ^ rk[ro + b + 3];
+        }
+      } else {
+        out[0]=s0^rk[ro]; out[1]=s1^rk[ro+1]; out[2]=s2^rk[ro+2]; out[3]=s3^rk[ro+3];
+        out[4]=s4^rk[ro+4]; out[5]=s5^rk[ro+5]; out[6]=s6^rk[ro+6]; out[7]=s7^rk[ro+7];
+        out[8]=s8^rk[ro+8]; out[9]=s9^rk[ro+9]; out[10]=s10^rk[ro+10]; out[11]=s11^rk[ro+11];
+        out[12]=s12^rk[ro+12]; out[13]=s13^rk[ro+13]; out[14]=s14^rk[ro+14]; out[15]=s15^rk[ro+15];
+      }
+    }
+  }
+
+  function aes256CtrJs(key, iv, data) {
+    const rk = aes256Expand(key);
+    const ctr = new Uint8Array(iv);
+    const ks = new Uint8Array(16);
+    const out = new Uint8Array(data.length);
+    for (let off = 0; off < data.length; off += 16) {
+      aes256EncryptBlock(rk, ctr, ks);
+      const n = Math.min(16, data.length - off);
+      for (let i = 0; i < n; i++) out[off + i] = data[off + i] ^ ks[i];
+      for (let c = 15; c >= 0; c--) {
+        ctr[c] = (ctr[c] + 1) & 0xff;
+        if (ctr[c] !== 0) break;
+      }
+    }
+    return out;
+  }
+
+  async function decryptAll(passStr) {
+    const salt = b64ToBytes(payload.salt);
+    const iv = b64ToBytes(payload.iv);
+    const mac = b64ToBytes(payload.mac);
+    const ct = b64ToBytes(payload.ct);
+    const passBytes = new TextEncoder().encode(passStr);
+
+    // Build MAC input: salt || iv || ct
+    const macInput = new Uint8Array(salt.length + iv.length + ct.length);
+    macInput.set(salt, 0);
+    macInput.set(iv, salt.length);
+    macInput.set(ct, salt.length + iv.length);
+
+    let plainBytes = null;
+    const canSubtle = !!(window.crypto && window.crypto.subtle && typeof window.crypto.subtle.deriveBits === 'function');
+    if (canSubtle) {
+      try {
+        const baseKey = await crypto.subtle.importKey('raw', passBytes, 'PBKDF2', false, ['deriveBits']);
+        const dkBuf = await crypto.subtle.deriveBits(
+          { name: 'PBKDF2', salt, iterations: payload.iter, hash: 'SHA-256' },
+          baseKey,
+          512
+        );
+        const dk = new Uint8Array(dkBuf);
+        const aesKeyBytes = dk.subarray(0, 32);
+        const macKeyBytes = dk.subarray(32, 64);
+        const hKey = await crypto.subtle.importKey('raw', macKeyBytes, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+        const calcMac = new Uint8Array(await crypto.subtle.sign('HMAC', hKey, macInput));
+        if (!ctEqual(calcMac, mac)) return null;
+        const aKey = await crypto.subtle.importKey('raw', aesKeyBytes, 'AES-CTR', false, ['decrypt']);
+        const pBuf = await crypto.subtle.decrypt({ name: 'AES-CTR', counter: iv, length: 64 }, aKey, ct);
+        plainBytes = new Uint8Array(pBuf);
+      } catch (e) {
+        // Fallback to pure-JS path if WebCrypto throws on an older WebView
+        plainBytes = undefined;
+      }
+    }
+    if (plainBytes === undefined || !canSubtle) {
+      const dk = pbkdf2Js(passBytes, salt, payload.iter, 64);
+      const aesKeyBytes = dk.subarray(0, 32);
+      const macKeyBytes = dk.subarray(32, 64);
+      const calcMac = makeHmacCtx(macKeyBytes)(macInput);
+      if (!ctEqual(calcMac, mac)) return null;
+      plainBytes = aes256CtrJs(aesKeyBytes, iv, ct);
+    }
+    return new TextDecoder('utf-8').decode(plainBytes);
+  }
+
+  const form = document.getElementById('unlock-form');
+  const inp = document.getElementById('passcode');
+  const btn = document.getElementById('unlock-btn');
+  const err = document.getElementById('err-box');
+  const eye = document.getElementById('toggle-eye');
+
+  eye.onclick = () => {
+    const showing = inp.type === 'text';
+    inp.type = showing ? 'password' : 'text';
+    eye.textContent = showing ? '显示' : '隐藏';
+    inp.focus();
+  };
+
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const code = inp.value.trim();
+    if (!code) return;
+    err.classList.remove('show');
+    btn.disabled = true;
+    btn.textContent = '正在本地校验并解锁...';
+    await new Promise(r => setTimeout(r, 30));
+    try {
+      const html = await decryptAll(code);
+      if (!html) {
+        err.textContent = '口令不正确，请核对后重新输入；如有疑问可直接微信联系小树确认。';
+        err.classList.add('show');
+        btn.disabled = false;
+        btn.textContent = '解锁并查看完整检视报告';
+        inp.select();
+        return;
+      }
+      document.open();
+      document.write(html);
+      document.close();
+    } catch (ex) {
+      err.textContent = '本地解密未完成，请尝试用系统自带浏览器打开此页面后再输入口令。';
+      err.classList.add('show');
+      btn.disabled = false;
+      btn.textContent = '解锁并查看完整检视报告';
+    }
+  };
+})();
+</script>
+</body>
+</html>
